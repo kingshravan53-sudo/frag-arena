@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>FRAG ARENA — Prototype</title>
+  <link rel="stylesheet" href="style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <canvas id="game-canvas"></canvas>
+
+  <!-- MAIN MENU -->
+  <div id="main-menu" class="overlay">
+    <div class="menu-card">
+      <div class="badge">STAGE 1 PROTOTYPE</div>
+      <h1>FRAG <span>ARENA</span></h1>
+      <p class="subtitle">Low-Poly 3D Tactical Hero Shooter</p>
+
+      <div class="setting-row">
+        <label for="graphics-select">Graphics Mode:</label>
+        <select id="graphics-select">
+          <option value="high">3D Standard (60 FPS Target)</option>
+          <option value="low">3D Performance (Low-End Device)</option>
+          <option value="2.5d">2.5D Top-Down Fallback (Smart TV Safe)</option>
+        </select>
+      </div>
+
+      <div class="setting-row">
+        <label for="control-select">Controls:</label>
+        <select id="control-select">
+          <option value="auto">Auto-Detect (Touch / Mouse+KB)</option>
+          <option value="touch">Force Android Touch Controls</option>
+          <option value="desktop">Force TV / Keyboard + Mouse</option>
+        </select>
+      </div>
+
+      <button id="btn-play" class="btn-primary">ENTER ARENA</button>
+
+      <div class="controls-hint">
+        <div><strong>Android:</strong> Left Thumb Move • Right Drag Aim • Buttons Fire/Jump</div>
+        <div><strong>Smart TV:</strong> WASD Move • Mouse/Arrows Aim • Click/F Fire • R Reload</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- IN-GAME HUD -->
+  <div id="hud" class="hidden">
+    <div class="hud-top">
+      <div class="stat-pill">FPS: <span id="hud-fps">60</span></div>
+      <div class="stat-pill">TARGETS HIT: <span id="hud-score">0</span></div>
+      <button id="btn-menu" class="btn-small">MENU</button>
+    </div>
+
+    <div id="crosshair">+</div>
+
+    <div class="hud-bottom">
+      <div class="health-box">
+        <div class="health-label">HP <span id="hud-hp-text">100 / 100</span></div>
+        <div class="health-bar-bg">
+          <div id="hud-hp-fill" class="health-bar-fill"></div>
+        </div>
+      </div>
+
+      <div class="ammo-box">
+        <span id="hud-ammo">24</span> / <span id="hud-max-ammo">24</span>
+        <div id="hud-reload-msg" class="hidden">RELOADING...</div>
+      </div>
+    </div>
+
+    <!-- ANDROID TOUCH CONTROLS -->
+    <div id="touch-controls" class="hidden">
+      <div id="joystick-zone">
+        <div id="joystick-base">
+          <div id="joystick-stick"></div>
+        </div>
+      </div>
+      <div id="aim-zone"></div>
+      <div id="touch-buttons">
+        <button id="btn-touch-jump" class="touch-btn">JUMP</button>
+        <button id="btn-touch-reload" class="touch-btn">RELOAD</button>
+        <button id="btn-touch-fire" class="touch-btn fire-btn">FIRE</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESPAWN OVERLAY -->
+  <div id="respawn-overlay" class="overlay hidden">
+    <div class="menu-card">
+      <h2>ELIMINATED</h2>
+      <p>Respawning in <span id="respawn-timer">3</span>s...</p>
+    </div>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
